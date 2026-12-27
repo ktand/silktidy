@@ -168,3 +168,7 @@ python tools/install.py --link                      # symlink instead of copy
 Bug reports and ideas are welcome in the
 [issues](https://github.com/ktand/silktidy/issues). For a board where the result
 is poor, a picture of the area and the options you used say the most.
+
+## License
+
+[MIT](LICENSE)
