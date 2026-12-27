@@ -1,0 +1,30 @@
+{
+  "$schema": "https://go.kicad.org/api/schemas/v1",
+  "identifier": "io.github.ktand.silktidy",
+  "name": "Silktidy",
+  "description": "Places reference designators and other silkscreen texts automatically",
+  "runtime": {
+    "type": "python",
+    "min_version": "3.9"
+  },
+  "actions": [
+    {
+      "identifier": "place-texts",
+      "name": "Place Silkscreen Texts",
+      "description": "Place reference designators, and other texts if wanted, clear of pads, parts and each other",
+      "show-button": true,
+      "scopes": [
+        "pcb"
+      ],
+      "entrypoint": "place_silkscreen.py",
+      "icons-light": [
+        "icons/silktidy_light_24.png",
+        "icons/silktidy_light_48.png"
+      ],
+      "icons-dark": [
+        "icons/silktidy_dark_24.png",
+        "icons/silktidy_dark_48.png"
+      ]
+    }
+  ]
+}
