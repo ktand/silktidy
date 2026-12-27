@@ -45,6 +45,15 @@ def identifier(folder: str) -> str:
         return ""
 
 
+def remove_old_files(dest: str) -> None:
+    """Files of an earlier version that this one does not have."""
+    for folder, _, names in os.walk(dest):
+        for name in names:
+            path = os.path.join(folder, name)
+            if not os.path.exists(os.path.join(SOURCE, os.path.relpath(path, dest))):
+                os.remove(path)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--kicad", default="10.0", metavar="VERSION")
@@ -59,13 +68,16 @@ def main() -> int:
         if identifier(dest) != identifier(SOURCE):
             print(f"{dest} exists and is not this plugin; nothing was changed.", file=sys.stderr)
             return 1
-        shutil.rmtree(dest)
+        if args.link:
+            shutil.rmtree(dest)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     if args.link:
         os.symlink(SOURCE, dest, target_is_directory=True)
         print(f"Linked {dest} -> {SOURCE}")
     else:
-        shutil.copytree(SOURCE, dest, ignore=NOT_INSTALLED)
+        # In place: Windows does not let go of the folder while the plugin's window is open.
+        shutil.copytree(SOURCE, dest, ignore=NOT_INSTALLED, dirs_exist_ok=True)
+        remove_old_files(dest)
         print(f"Installed into {dest}")
     print('Turn on Preferences > Plugins > "Enable KiCad API", close KiCad completely and start it again.')
     print("No button after a minute? Close KiCad completely and start it once more.")
